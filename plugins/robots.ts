@@ -20,7 +20,7 @@ export function outputRobots(): Plugin {
 		},
 		generateBundle() {
 			const domain =
-				env.VITE_STAGE === 'prod'
+				env.VITE_STAGE === 'release'
 					? 'almostprohibited.ca'
 					: 'beta.almostprohibited.ca';
 
