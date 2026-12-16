@@ -4,6 +4,7 @@ import {
 	IconConfetti,
 	IconMessage,
 	IconPalette,
+	IconPlugConnectedX,
 } from '@tabler/icons-react';
 import { Stack, Text, useMantineTheme } from '@mantine/core';
 import { CleanLink } from '@/components/CleanLink';
@@ -42,6 +43,32 @@ export default function getActiveAnnouncements() {
 			icon: <IconConfetti size="2rem" />,
 			timeout_ms: ANNOUNCEMENT_COUNTDOWN_MS_DEFAULT,
 			shouldDisplay: () => isBirthdayWeek(),
+		},
+		{
+			title: 'Cloudflare Proxy Outage',
+			content: () => {
+				return (
+					<Stack>
+						<Text>
+							Latulippe and Swamp Donkey Outdoors crawlers are
+							going to be down until I figure out what to do about
+							them. The server that hosted the Cloudflare proxy
+							they used had died.
+						</Text>
+						<Text>
+							I thought that I would be a good sysadmin for once,
+							so I applied some updates and restarted the server.
+							Turns out the server had enough and the hard drive
+							just gave up. Oops.
+						</Text>
+					</Stack>
+				);
+			},
+			date: 'December 16, 2026',
+			colour: theme.colors.pink[8],
+			icon: <IconPlugConnectedX size="2rem" />,
+			timeout_ms: 30_000,
+			shouldDisplay: () => true,
 		},
 		{
 			title: 'Retailer Card Status',
